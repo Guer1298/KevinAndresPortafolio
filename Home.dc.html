@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; -webkit-font-smoothing: antialiased; }
+    ::selection { background: oklch(0.55 0.16 250 / 0.25); }
+    a { text-decoration: none; }
+  </style>
+</helmet>
+
+<div style="{{ pageStyle }}">
+
+  <nav style="{{ navStyle }}">
+    <a href="#top" style="{{ wordmarkStyle }}">Kevin Andrés </a>
+    <div style="display:flex;align-items:center;gap:28px">
+      <a href="#manifiesto" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Manifiesto</a>
+      <a href="#filosofia" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Filosofía</a>
+      <a href="#sobre-mi" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Sobre mí</a>
+      <a href="#proyectos" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Proyectos</a>
+      <a href="#biblioteca" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Biblioteca</a>
+      <a href="#contacto" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Contacto</a>
+      <button onClick="{{ toggleTheme }}" style="{{ themeToggleStyle }}" aria-label="Cambiar tema">
+        <span style="{{ themeKnobStyle }}"></span>
+      </button>
+    </div>
+  </nav>
+
+  <header id="top" style="{{ heroStyle }}">
+    <p style="{{ eyebrowStyle }}">SENIOR SOLUTIONS ENGINEER — FULL STACK | B2B TECH</p>
+    <h1 style="{{ heroTitleStyle }}">Soluciones que escalan, equipos que sobreviven.</h1>
+    <p style="{{ heroSubStyle }}">Transformo problemas complejos de negocio en arquitecturas robustas que funcionan. Mi especialidad: ligar ingeniería con estrategia empresarial, entender lo que los clientes necesitan antes de que lo pidan, y construir sistemas que generan valor real desde el primer día.</p>
+    <div style="display:flex;gap:16px;margin-top:40px;flex-wrap:wrap">
+      <a href="#manifiesto" style="{{ primaryBtnStyle }}" style-hover="{{ primaryBtnHoverStyle }}">Leer el manifiesto</a>
+      <a href="#proyectos" style="{{ secondaryBtnStyle }}" style-hover="{{ secondaryBtnHoverStyle }}">Ver proyectos</a>
+    </div>
+  </header>
+
+  <section id="manifiesto" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">MANIFIESTO</p>
+    <div style="{{ manifestoListStyle }}">
+      <sc-for list="{{ manifesto }}" as="line" hint-placeholder-count="4">
+        <div style="{{ manifestoRowStyle }}">
+          <span style="{{ manifestoNumStyle }}">{{ line.n }}</span>
+          <p style="{{ manifestoTextStyle }}">{{ line.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="filosofia" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">FILOSOFÍA DE SOLUCIONES</p>
+    <h2 style="{{ h2Style }}">Arquitectura que resuelve, no que impresiona.</h2>
+    <div style="{{ principlesGridStyle }}">
+      <sc-for list="{{ principles }}" as="p" hint-placeholder-count="6">
+        <div style="{{ principleCardStyle }}">
+          <h3 style="{{ principleTitleStyle }}">{{ p.title }}</h3>
+          <p style="{{ principleBodyStyle }}">{{ p.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="arquitectura" style="{{ sectionStyleNarrow }}">
+    <p style="{{ kickerStyle }}">ARQUITECTURA</p>
+    <p style="{{ archLeadStyle }}">La arquitectura no es un diagrama. Es el conjunto de decisiones que determinan qué es fácil de cambiar y qué no.</p>
+    <div style="{{ archListStyle }}">
+      <sc-for list="{{ archPrinciples }}" as="a" hint-placeholder-count="3">
+        <div style="{{ archItemStyle }}">
+          <span style="{{ archDotStyle }}"></span>
+          <span style="{{ archTextStyle }}">{{ a }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="sobre-mi" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">SOBRE MÍ</p>
+    <div style="{{ aboutTextColStyle }}">
+        <p style="{{ bodyTextStyle }}">Soy Senior Solutions Engineer especializado en arquitecturas SaaS multitenant que escalan. Actualmente soy parte del equipo de desarrollo en Yebaam (yebaam.com), una plataforma B2B SaaS en producción. Mis proyectos personales (YebaamEscuelas, yebammComidas) demuestran cómo diseño plataformas que resuelven problemas reales de negocio: marketplaces con admin dashboards que permiten a empresas administrar activamente su presencia y ver analytics en tiempo real.</p>
+        <p style="{{ bodyTextStyle }}">Mi stack: Node.js/Express/TypeScript en backend, React/Vite en frontend, PostgreSQL con Prisma ORM, validación con Zod. Cada decisión arquitectónica tiene un "por qué" claro—trade-offs explícitos, no buzzwords.</p>
+        <h3 style="{{ aboutSubheadStyle }}">Cómo pienso los problemas</h3>
+        <p style="{{ bodyTextStyle }}">No empiezo con tecnología. Empiezo preguntando: ¿Cuál es el problema de negocio? ¿Quién es el usuario? ¿Cómo medimos éxito? Recién ahí, elijo las herramientas que mejor resuelven ese problema específico.</p>
+        <p style="{{ bodyTextStyle }}">Construyo sistemas que funcionan el día 1, escalan sin refactor, y que los equipos entienden y pueden mantener. Eso es lo que valoran los clientes B2B.</p>
+        <h3 style="{{ aboutSubheadStyle }}">Especialidades técnicas</h3>
+        <p style="{{ bodyTextStyle }}">Arquitectura de plataformas multitenant, diseño de APIs, optimización de bases de datos, y cómo hacer que las herramientas complejas sean simples de usar:</p>
+        <div style="{{ pillsWrapStyle }}">
+          <sc-for list="{{ skills }}" as="s" hint-placeholder-count="14">
+            <span style="{{ pillStyle }}">{{ s }}</span>
+          </sc-for>
+        </div>
+        <p style="{{ bodyTextStyle }}">Mi verdadero diferencial no es una tecnología específica, sino la capacidad de comprender por qué existe una tecnología, qué problema resuelve y cómo tomar decisiones arquitectónicas que sigan siendo válidas cuando las herramientas cambien.</p>
+    </div>
+  </section>
+
+  <section id="trayectoria" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">CASOS DE NEGOCIO</p>
+    <h2 style="{{ h2Style }}">Soluciones que generan ROI medible.</h2>
+    <div style="{{ depthGridStyle }}">
+      <sc-for list="{{ depthAreas }}" as="d" hint-placeholder-count="4">
+        <div style="{{ depthCardStyle }}">
+          <span style="{{ depthTagStyle }}">{{ d.tag }}</span>
+          <h3 style="{{ depthTitleStyle }}">{{ d.title }}</h3>
+          <p style="{{ depthBodyStyle }}">{{ d.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="proyectos" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">CASOS DE ÉXITO</p>
+    <h2 style="{{ h2Style }}">Cómo transformé problemas en soluciones que generan ingresos.</h2>
+    <div style="{{ projectsGridStyle }}">
+      <sc-for list="{{ projects }}" as="proj" hint-placeholder-count="3">
+        <a href="{{ proj.href }}" style="{{ projectCardStyle }}" style-hover="{{ projectCardHoverStyle }}">
+          <span style="{{ projectTagStyle }}">{{ proj.tag }}</span>
+          <h3 style="{{ projectTitleStyle }}">{{ proj.title }}</h3>
+          <p style="{{ projectBodyStyle }}">{{ proj.body }}</p>
+          <span style="{{ projectLinkStyle }}">Ver caso completo →</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="biblioteca" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">RESOURCES & THINKING</p>
+    <h2 style="{{ h2Style }}">Lo que he aprendido escalando SaaS B2B.</h2>
+    <div style="{{ libraryGridStyle }}">
+      <sc-for list="{{ libraryCols }}" as="col" hint-placeholder-count="3">
+        <div style="{{ libraryColStyle }}">
+          <h3 style="{{ libraryColTitleStyle }}">{{ col.title }}</h3>
+          <p style="{{ libraryColBodyStyle }}">{{ col.body }}</p>
+          <span style="{{ soonTagStyle }}">Próximamente</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="comunidad" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">COMUNIDAD & CONTRIBUCIÓN</p>
+    <div style="{{ communityGridStyle }}">
+      <div style="{{ communityColStyle }}">
+        <h3 style="{{ libraryColTitleStyle }}">Open Source</h3>
+        <p style="{{ libraryColBodyStyle }}">Herramientas y librerías que usamos en producción. Código que funciona, documentado para que otros lo usen.</p>
+        <a href="https://github.com/Guer1298" style="{{ communityLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Ver repositorios →</a>
+      </div>
+      <div style="{{ communityColStyle }}">
+        <h3 style="{{ libraryColTitleStyle }}">Mentoría técnica</h3>
+        <p style="{{ libraryColBodyStyle }}">Ayudo a otros Solutions Engineers y arquitectos a pensar en grande sin perder los detalles.</p>
+        <a href="https://linkedin.com/in/guer98" style="{{ communityLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Conecta conmigo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" style="{{ newsletterSectionStyle }}">
+    <h2 style="{{ newsletterTitleStyle }}">Reflexiones sobre arquitecturas SaaS que escalan, decisiones técnicas que importan, y cómo construir productos que se venden solos.</h2>
+    <form style="{{ newsletterFormStyle }}" onSubmit="{{ handleSubscribe }}">
+      <input type="email" required="{{ true }}" placeholder="tu@email.com" style="{{ newsletterInputStyle }}" />
+      <button type="submit" style="{{ primaryBtnStyle }}" style-hover="{{ primaryBtnHoverStyle }}">Suscribirme</button>
+    </form>
+  </section>
+
+  <section id="contacto" style="{{ sectionStyle }}">
+    <p style="{{ kickerStyle }}">HABLEMOS</p>
+    <h2 style="{{ h2Style }}">¿Construyendo una plataforma SaaS? Necesitas un Solutions Engineer.</h2>
+    <div style="{{ contactListStyle }}">
+      <a href="mailto:kevinbermudez@unicauca.edu.co" style="{{ contactRowStyle }}" style-hover="{{ contactRowHoverStyle }}">
+        <span style="{{ contactLabelStyle }}">Email</span>
+        <span style="{{ contactValueStyle }}">kevinbermudez@unicauca.edu.co</span>
+      </a>
+      <a href="https://linkedin.com/in/guer98" style="{{ contactRowStyle }}" style-hover="{{ contactRowHoverStyle }}">
+        <span style="{{ contactLabelStyle }}">LinkedIn</span>
+        <span style="{{ contactValueStyle }}">linkedin.com/in/guer98</span>
+      </a>
+      <a href="https://github.com/Guer1298" style="{{ contactRowStyle }}" style-hover="{{ contactRowHoverStyle }}">
+        <span style="{{ contactLabelStyle }}">GitHub</span>
+        <span style="{{ contactValueStyle }}">github.com/Guer1298</span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="{{ footerStyle }}">
+    <span>Kevin Bermúdez — Senior Solutions Engineer, Full Stack, Plataformas B2B SaaS.</span>
+    <span>© {{ year }} — Built with code, deployed to production.</span>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: 'light' };
+
+  toggleTheme = () => {
+    this.setState(s => ({ theme: s.theme === 'light' ? 'dark' : 'light' }));
+  };
+
+  handleSubscribe = (e) => {
+    e.preventDefault();
+  };
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const hue = 250;
+    const theme = dark ? {
+      bg: `oklch(0.16 0.012 ${hue})`,
+      bg2: `oklch(0.205 0.014 ${hue})`,
+      bg3: `oklch(0.24 0.015 ${hue})`,
+      text: `oklch(0.96 0.004 ${hue})`,
+      textMuted: `oklch(0.68 0.012 ${hue})`,
+      border: `oklch(0.32 0.014 ${hue})`,
+      accent: `oklch(0.74 0.13 ${hue})`,
+      accentText: `oklch(0.14 0.01 ${hue})`,
+      navBg: `oklch(0.16 0.012 ${hue} / 0.72)`
+    } : {
+      bg: `oklch(0.99 0.003 ${hue})`,
+      bg2: `oklch(0.965 0.004 ${hue})`,
+      bg3: `oklch(0.93 0.006 ${hue})`,
+      text: `oklch(0.19 0.012 ${hue})`,
+      textMuted: `oklch(0.46 0.012 ${hue})`,
+      border: `oklch(0.87 0.007 ${hue})`,
+      accent: `oklch(0.5 0.16 ${hue})`,
+      accentText: `oklch(0.99 0.003 ${hue})`,
+      navBg: `oklch(0.99 0.003 ${hue} / 0.72)`
+    };
+
+    const fontHead = "'Space Grotesk', -apple-system, sans-serif";
+    const fontBody = "'Inter', -apple-system, sans-serif";
+    const fontMono = "'JetBrains Mono', monospace";
+
+    const manifesto = [
+      { n: '01', text: 'Las soluciones empiezan por entender el negocio, no por elegir la tecnología.' },
+      { n: '02', text: 'La arquitectura correcta es la que escala con tus usuarios, no con tu presupuesto.' },
+      { n: '03', text: 'El código que funciona hoy debe soportar el crecimiento de mañana sin reescribirse.' },
+      { n: '04', text: 'Tu solución es tan buena como la experiencia de quien la implementa.' }
+    ];
+
+    const principles = [
+      { title: 'Entender antes de construir', body: 'Cada solución comienza con conversaciones profundas sobre tus objetivos de negocio, no con assumptions técnicas.' },
+      { title: 'Escalabilidad real', body: 'No es "teórica". Tu sistema crece porque fue diseñado para crecer, no porque uses buzzwords.' },
+      { title: 'Decisiones documentadas', body: 'Cada trade-off es explícito. Tu equipo entiende por qué se eligió X en lugar de Y.' },
+      { title: 'Tecnología invisible', body: 'La mejor arquitectura es la que tu equipo no tiene que pensar. Debería solo funcionar.' },
+      { title: 'Adopción primero', body: 'Una solución perfecta sin adopción es un fracaso. Facilito que tus equipos la usen desde el primer día.' },
+      { title: 'Crecimiento sin refactor', body: 'Los fundamentos bien puestos hoy ahorran reescrituras mañana.' }
+    ];
+
+    const archPrinciples = [
+      'Acoplamiento visible: toda dependencia entre módulos se nombra, no se asume.',
+      'Límites claros entre dominios: cada parte del sistema sabe qué le corresponde y qué no.',
+      'Escalabilidad como propiedad del diseño, no como parche posterior.'
+    ];
+
+    const skills = ['Arquitectura SaaS Multitenant','Full Stack Development','TypeScript/Node.js','React + Vite','PostgreSQL/Prisma ORM','API Design RESTful','Validación con Zod','JWT & bcrypt','Database Optimization','Solutions Architecture','B2B Product Strategy','Technical Sales Enablement','Marketplace Platforms','CRM Integration','Vercel Deployment'];
+
+    const depthAreas = [
+      { tag: 'MULTITENANT SaaS', title: 'Arquitectura Escalable', body: 'Sistemas donde cada cliente (escuela, restaurante) es un tenant aislado. PostgreSQL + Prisma optimizados para queries eficientes en millones de registros.' },
+      { tag: 'ADMIN DASHBOARDS', title: 'Plataformas de Control', body: 'Interfaces administrativas que permiten a no-tech business owners gestionar activamente su negocio: menús, eventos, promociones, analytics en tiempo real.' },
+      { tag: 'MARKETPLACE LOGIC', title: 'Búsqueda y Discovery', body: 'Motores de búsqueda, filtros sofisticados, y ranking algorithms que conectan usuarios con lo que necesitan. Monetización clara para ambos lados.' },
+      { tag: 'FULL-STACK THINKING', title: 'De Frontend a Infraestructura', body: 'Decisiones coherentes: React performante, APIs simples, databases optimizadas, deployment automated. Todo pensado en conjunto.' }
+    ];
+
+    const projects = [
+      { tag: 'PRODUCTION SAAS', title: 'Yebaam — Plataforma B2B en Vivo', body: 'Parte del equipo de desarrollo en una plataforma B2B SaaS en producción. Contribución en arquitectura, optimización de performance, e integración de features complejas con múltiples stakeholders.', href: 'https://www.yebaam.com/login' },
+      { tag: 'SAAS MARKETPLACE', title: 'YebaamEscuelas — Plataforma de Educación Artística', body: 'Marketplace B2B SaaS multitenant que conecta 100+ escuelas de artes con familias. Dashboard con analytics integrado y CRM de leads. Stack: Node.js/React/PostgreSQL/Prisma.', href: 'https://github.com/Guer1298/YebaamEscuelas' },
+      { tag: 'MARKETPLACE PLATFORM', title: 'yebammComidas — Discovery de Restaurantes', body: 'Plataforma gastronómica con admin B2B. Restaurantes gestionan menús, promociones y ven analytics en tiempo real. Validación del patrón SaaS en vertiente diferente.', href: 'https://github.com/Guer1298/yebammComidas' },
+      { tag: 'ECOMMERCE MODERN', title: 'ResilientShop — E-Commerce con Tech Moderna', body: 'Arquitectura frontend optimizada con React/Vite/Tailwind. Demuestra dominio en performance y UX. Stack moderno listo para escalar.', href: 'https://github.com/Guer1298/ResilientShop' }
+    ];
+
+    const libraryCols = [
+      { title: 'SaaS Architecture', body: 'Deep dives sobre diseño escalable, seguridad multintenante, y cómo hacer crecer plataformas sin deuda técnica.' },
+      { title: 'Sales Engineering', body: 'Cómo la arquitectura correcta acelera deals, reduce time-to-value, y mejora customer success.' },
+      { title: 'Full-Stack Thinking', body: 'Decisiones que conectan frontend, backend, infraestructura y negocio en una visión coherente.' }
+    ];
+
+    return {
+      theme,
+      year: new Date().getFullYear(),
+      manifesto, principles, archPrinciples, skills, depthAreas, projects, libraryCols,
+      toggleTheme: this.toggleTheme,
+      handleSubscribe: this.handleSubscribe,
+
+      pageStyle: { background: theme.bg, color: theme.text, fontFamily: fontBody, transition: 'background 0.3s,color 0.3s', minHeight: '100vh' },
+      navStyle: { position: 'sticky', top: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 56px', background: theme.navBg, backdropFilter: 'blur(14px)', borderBottom: `1px solid ${theme.border}` },
+      wordmarkStyle: { fontFamily: fontHead, fontWeight: 600, fontSize: '17px', color: theme.text },
+      navLinkStyle: { fontSize: '14px', color: theme.textMuted, transition: 'color 0.2s' },
+      navLinkHoverStyle: { color: theme.text },
+      themeToggleStyle: { width: '40px', height: '22px', borderRadius: '11px', background: theme.bg3, border: `1px solid ${theme.border}`, position: 'relative', cursor: 'pointer', padding: 0 },
+      themeKnobStyle: { position: 'absolute', top: '2px', left: dark ? '20px' : '2px', width: '16px', height: '16px', borderRadius: '50%', background: theme.accent, transition: 'left 0.2s' },
+
+      heroStyle: { padding: '160px 56px 120px', maxWidth: '880px' },
+      eyebrowStyle: { fontFamily: fontMono, fontSize: '13px', letterSpacing: '0.06em', color: theme.accent, margin: '0 0 28px' },
+      heroTitleStyle: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(40px,6vw,72px)', lineHeight: 1.08, margin: 0, letterSpacing: '-0.01em' },
+      heroSubStyle: { fontSize: '19px', lineHeight: 1.6, color: theme.textMuted, marginTop: '28px', maxWidth: '640px' },
+      primaryBtnStyle: { display: 'inline-flex', alignItems: 'center', padding: '13px 24px', borderRadius: '8px', background: theme.text, color: theme.bg, fontSize: '15px', fontWeight: 500, border: 'none', cursor: 'pointer', transition: 'opacity 0.2s' },
+      primaryBtnHoverStyle: { opacity: 0.82 },
+      secondaryBtnStyle: { display: 'inline-flex', alignItems: 'center', padding: '13px 24px', borderRadius: '8px', background: 'transparent', color: theme.text, fontSize: '15px', fontWeight: 500, border: `1px solid ${theme.border}`, transition: 'border-color 0.2s' },
+      secondaryBtnHoverStyle: { borderColor: theme.text },
+
+      sectionStyle: { padding: '96px 56px', maxWidth: '1120px', margin: '0 auto', borderTop: `1px solid ${theme.border}` },
+      sectionStyleNarrow: { padding: '80px 56px', maxWidth: '880px', margin: '0 auto', borderTop: `1px solid ${theme.border}` },
+      kickerStyle: { fontFamily: fontMono, fontSize: '12px', letterSpacing: '0.08em', color: theme.accent, margin: '0 0 20px' },
+      h2Style: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(26px,3vw,38px)', lineHeight: 1.2, margin: '0 0 48px', maxWidth: '760px' },
+
+      manifestoListStyle: { display: 'flex', flexDirection: 'column', gap: '0' },
+      manifestoRowStyle: { display: 'flex', gap: '28px', alignItems: 'baseline', padding: '28px 0', borderBottom: `1px solid ${theme.border}` },
+      manifestoNumStyle: { fontFamily: fontMono, fontSize: '14px', color: theme.textMuted, flexShrink: 0, width: '28px' },
+      manifestoTextStyle: { fontFamily: fontHead, fontWeight: 500, fontSize: 'clamp(22px,3vw,32px)', lineHeight: 1.3, margin: 0 },
+
+      principlesGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '2px', background: theme.border },
+      principleCardStyle: { background: theme.bg, padding: '32px' },
+      principleTitleStyle: { fontFamily: fontHead, fontSize: '18px', fontWeight: 600, margin: '0 0 12px' },
+      principleBodyStyle: { fontSize: '15px', lineHeight: 1.6, color: theme.textMuted, margin: 0 },
+
+      archLeadStyle: { fontSize: '22px', lineHeight: 1.5, fontFamily: fontHead, fontWeight: 500, margin: '0 0 40px' },
+      archListStyle: { display: 'flex', flexDirection: 'column', gap: '20px' },
+      archItemStyle: { display: 'flex', gap: '14px', alignItems: 'flex-start' },
+      archDotStyle: { width: '6px', height: '6px', borderRadius: '50%', background: theme.accent, marginTop: '9px', flexShrink: 0 },
+      archTextStyle: { fontSize: '16px', lineHeight: 1.6, color: theme.textMuted },
+
+      aboutTextColStyle: { display: 'flex', flexDirection: 'column', gap: '4px', maxWidth: '900px' },
+      bodyTextStyle: { fontSize: '16px', lineHeight: 1.7, color: theme.textMuted, margin: '0 0 20px' },
+      aboutSubheadStyle: { fontFamily: fontHead, fontSize: '19px', fontWeight: 600, color: theme.text, margin: '12px 0 12px' },
+      pillsWrapStyle: { display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '4px 0 24px' },
+      pillStyle: { fontFamily: fontMono, fontSize: '12.5px', padding: '6px 12px', borderRadius: '6px', background: theme.bg2, border: `1px solid ${theme.border}`, color: theme.textMuted },
+
+      depthGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '24px' },
+      depthCardStyle: { padding: '28px', borderRadius: '10px', background: theme.bg2, border: `1px solid ${theme.border}` },
+      depthTagStyle: { fontFamily: fontMono, fontSize: '11px', letterSpacing: '0.06em', color: theme.accent },
+      depthTitleStyle: { fontFamily: fontHead, fontSize: '17px', fontWeight: 600, margin: '14px 0 10px' },
+      depthBodyStyle: { fontSize: '14.5px', lineHeight: 1.6, color: theme.textMuted, margin: 0 },
+
+      projectsGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '24px' },
+      projectCardStyle: { display: 'flex', flexDirection: 'column', padding: '32px', borderRadius: '10px', border: `1px solid ${theme.border}`, background: theme.bg, color: theme.text, transition: 'border-color 0.2s, transform 0.2s' },
+      projectCardHoverStyle: { borderColor: theme.accent, transform: 'translateY(-2px)' },
+      projectTagStyle: { fontFamily: fontMono, fontSize: '11px', letterSpacing: '0.06em', color: theme.accent },
+      projectTitleStyle: { fontFamily: fontHead, fontSize: '20px', fontWeight: 600, margin: '16px 0 12px' },
+      projectBodyStyle: { fontSize: '14.5px', lineHeight: 1.6, color: theme.textMuted, margin: '0 0 20px', flexGrow: 1 },
+      projectLinkStyle: { fontSize: '14px', fontWeight: 500, color: theme.text },
+
+      libraryGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '32px' },
+      libraryColStyle: { display: 'flex', flexDirection: 'column', gap: '10px' },
+      libraryColTitleStyle: { fontFamily: fontHead, fontSize: '18px', fontWeight: 600, margin: 0 },
+      libraryColBodyStyle: { fontSize: '15px', lineHeight: 1.6, color: theme.textMuted, margin: 0 },
+      soonTagStyle: { fontFamily: fontMono, fontSize: '11px', color: theme.textMuted, marginTop: '4px' },
+
+      communityGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '48px' },
+      communityColStyle: { display: 'flex', flexDirection: 'column', gap: '10px' },
+      communityLinkStyle: { fontSize: '14px', fontWeight: 500, color: theme.text, marginTop: '6px' },
+
+      newsletterSectionStyle: { padding: '96px 56px', maxWidth: '720px', margin: '0 auto', borderTop: `1px solid ${theme.border}`, textAlign: 'center' },
+      newsletterTitleStyle: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(24px,3vw,32px)', lineHeight: 1.3, margin: '0 0 36px' },
+      newsletterFormStyle: { display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' },
+      newsletterInputStyle: { flex: '1 1 260px', maxWidth: '320px', padding: '13px 16px', borderRadius: '8px', border: `1px solid ${theme.border}`, background: theme.bg2, color: theme.text, fontSize: '15px', fontFamily: fontBody },
+
+      contactListStyle: { display: 'flex', flexDirection: 'column' },
+      contactRowStyle: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '24px 0', borderBottom: `1px solid ${theme.border}`, color: theme.text, transition: 'padding-left 0.2s' },
+      contactRowHoverStyle: { paddingLeft: '8px' },
+      contactLabelStyle: { fontFamily: fontMono, fontSize: '13px', color: theme.textMuted },
+      contactValueStyle: { fontFamily: fontHead, fontSize: '20px', fontWeight: 500 },
+
+      footerStyle: { display: 'flex', justifyContent: 'space-between', padding: '32px 56px', fontFamily: fontMono, fontSize: '12.5px', color: theme.textMuted, borderTop: `1px solid ${theme.border}` }
+    };
+  }
+}
+</script>
+</body>
+</html>
