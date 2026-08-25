@@ -1,195 +1,659 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Bermúdez — Senior Solutions Engineer</title>
+<meta name="description" content="Senior Solutions Engineer. Diseño y construyo plataformas B2B SaaS full-stack, y sostengo la conversación técnica que convierte una demo en un contrato.">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    body { margin: 0; -webkit-font-smoothing: antialiased; }
-    ::selection { background: oklch(0.55 0.16 250 / 0.25); }
-    a { text-decoration: none; }
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    .page {
+      --bg:        oklch(0.99 0.003 265);
+      --surface:   oklch(0.965 0.005 265);
+      --surface-2: oklch(0.935 0.007 265);
+      --text:      oklch(0.18 0.015 265);
+      --muted:     oklch(0.48 0.012 265);
+      --border:    oklch(0.90 0.006 265);
+      --accent:    oklch(0.52 0.19 265);
+      --accent-sf: oklch(0.52 0.19 265 / 0.08);
+      --nav-bg:    oklch(0.99 0.003 265 / 0.72);
+      --shadow:    0 1px 2px oklch(0.18 0.015 265 / 0.04), 0 8px 24px oklch(0.18 0.015 265 / 0.06);
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --pad: 20px;
+      --maxw: 1180px;
+    }
+
+    .page.dark {
+      --bg:        oklch(0.145 0.012 265);
+      --surface:   oklch(0.185 0.014 265);
+      --surface-2: oklch(0.225 0.016 265);
+      --text:      oklch(0.97 0.004 265);
+      --muted:     oklch(0.68 0.012 265);
+      --border:    oklch(0.27 0.014 265);
+      --accent:    oklch(0.78 0.14 265);
+      --accent-sf: oklch(0.78 0.14 265 / 0.12);
+      --nav-bg:    oklch(0.145 0.012 265 / 0.72);
+      --shadow:    0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px oklch(0 0 0 / 0.35);
+    }
+
+    /* ============================================================
+       BASE  (mobile first)
+       ============================================================ */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    a { text-decoration: none; color: inherit; }
+    button { font: inherit; }
+    ::selection { background: var(--accent-sf); }
+
+    .page {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background .45s var(--ease), color .45s var(--ease);
+    }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+    /* ============================================================
+       ANIMATION SYSTEM
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .95s var(--ease), transform .95s var(--ease);
+      will-change: opacity, transform;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .stagger > *:nth-child(1) { transition-delay: 0ms; }
+    .stagger > *:nth-child(2) { transition-delay: 80ms; }
+    .stagger > *:nth-child(3) { transition-delay: 160ms; }
+    .stagger > *:nth-child(4) { transition-delay: 240ms; }
+    .stagger > *:nth-child(5) { transition-delay: 320ms; }
+    .stagger > *:nth-child(6) { transition-delay: 400ms; }
+    .stagger > *:nth-child(7) { transition-delay: 480ms; }
+    .stagger > *:nth-child(8) { transition-delay: 560ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .marquee__track { animation: none !important; }
+      * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    /* ============================================================
+       NAV
+       ============================================================ */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .4s var(--ease);
+    }
+    .nav.scrolled { border-bottom-color: var(--border); }
+
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 60px;
+      max-width: var(--maxw); margin: 0 auto;
+      padding-left: var(--pad); padding-right: var(--pad);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+    .brand__mark {
+      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+      background: var(--text); color: var(--bg);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 700; letter-spacing: 0;
+      transition: transform .5s var(--ease);
+    }
+    .brand:hover .brand__mark { transform: rotate(-8deg) scale(1.06); }
+
+    .nav__actions { display: flex; align-items: center; gap: 10px; }
+
+    .nav__links {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px var(--pad) 20px;
+    }
+    .nav__links.open { display: flex; animation: dropIn .45s var(--ease); }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+    .nav__links a {
+      font-size: 15px; color: var(--muted);
+      padding: 13px 0; border-bottom: 1px solid var(--border);
+      transition: color .25s var(--ease);
+    }
+    .nav__links a:last-child { border-bottom: none; }
+    .nav__links a:hover { color: var(--text); }
+
+    .toggle {
+      width: 38px; height: 22px; border-radius: 11px; flex-shrink: 0;
+      background: var(--surface-2); border: 1px solid var(--border);
+      position: relative; cursor: pointer; padding: 0;
+      transition: background .35s var(--ease);
+    }
+    .toggle__knob {
+      position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent);
+      transition: transform .45s var(--ease);
+    }
+    .page.dark .toggle__knob { transform: translateX(16px); }
+
+    .burger {
+      width: 34px; height: 34px; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      background: transparent; border: none; cursor: pointer; padding: 0;
+      margin-right: -6px;
+    }
+    .burger span {
+      display: block; width: 19px; height: 1.5px; border-radius: 2px;
+      background: var(--text);
+      transition: transform .45s var(--ease), opacity .3s var(--ease);
+    }
+    .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .progress {
+      position: absolute; bottom: -1px; left: 0; height: 2px;
+      background: var(--accent);
+      width: 0%;
+      transition: width .12s linear;
+    }
+
+    /* ============================================================
+       TYPE SCALE
+       ============================================================ */
+    .kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin: 0 0 14px;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .kicker::before { content: ''; width: 18px; height: 1px; background: var(--accent); opacity: .5; }
+
+    h1, h2, h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.022em; margin: 0; }
+    h1 { font-size: clamp(34px, 8.5vw, 76px); line-height: 1.02; }
+    h2 { font-size: clamp(25px, 5.5vw, 44px); line-height: 1.12; }
+    h3 { font-size: 17px; line-height: 1.3; }
+
+    .lead { font-size: 16px; line-height: 1.62; color: var(--muted); margin: 0; }
+    .body { font-size: 15px; line-height: 1.68; color: var(--muted); margin: 0; }
+
+    /* ============================================================
+       SECTION
+       ============================================================ */
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section__head { max-width: 720px; margin-bottom: 36px; }
+    .section__head h2 + .lead { margin-top: 16px; }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px;
+      font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform .4s var(--ease), opacity .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+    }
+    .btn:active { transform: scale(0.975); }
+    .btn--primary { background: var(--text); color: var(--bg); }
+    .btn--primary:hover { opacity: .86; transform: translateY(-2px); }
+    .btn--ghost { border-color: var(--border); color: var(--text); }
+    .btn--ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+    .btn__arrow { transition: transform .45s var(--ease); }
+    .btn:hover .btn__arrow { transform: translateX(4px); }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero { padding: 56px 0 60px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px 7px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12.5px; color: var(--muted); margin-bottom: 26px;
+      font-weight: 500;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.68 0.18 150); position: relative; }
+    .dot::after {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      background: oklch(0.68 0.18 150 / 0.3);
+      animation: ping 2.4s var(--ease) infinite;
+    }
+    @keyframes ping { 0% { transform: scale(.6); opacity: 1; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
+
+    .hero h1 .accent { color: var(--accent); }
+    .hero .lead { font-size: 17px; margin-top: 22px; max-width: 620px; }
+    .hero__cta { display: flex; flex-direction: column; gap: 11px; margin-top: 32px; }
+    .hero__cta .btn { width: 100%; }
+
+    /* ============================================================
+       MARQUEE
+       ============================================================ */
+    .marquee {
+      overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 15px 0; background: var(--surface);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .marquee__track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+    .marquee__group { display: flex; gap: 34px; padding-right: 34px; }
+    .marquee__item {
+      font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+      white-space: nowrap; letter-spacing: 0.02em;
+    }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ============================================================
+       FACTS
+       ============================================================ */
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .fact { background: var(--bg); padding: 22px 18px; }
+    .fact__n { font-family: var(--font-head); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+    .fact__l { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+    /* ============================================================
+       PROBLEM
+       ============================================================ */
+    .symptoms { display: flex; flex-direction: column; gap: 0; margin-top: 8px; }
+    .symptom {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+    }
+    .symptom__n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); flex-shrink: 0; padding-top: 4px; width: 22px; }
+    .symptom__t { font-family: var(--font-head); font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: -0.015em; margin: 0 0 7px; }
+    .punch {
+      font-family: var(--font-head); font-weight: 500;
+      font-size: clamp(19px, 4.6vw, 27px); line-height: 1.35; letter-spacing: -0.02em;
+      margin: 34px 0 0; max-width: 760px;
+    }
+    .punch em { font-style: normal; color: var(--accent); }
+
+    /* ============================================================
+       METHOD
+       ============================================================ */
+    .steps { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .step { background: var(--bg); padding: 26px 22px; transition: background .4s var(--ease); }
+    .step:hover { background: var(--surface); }
+    .step__n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; }
+    .step h3 { margin: 12px 0 9px; }
+    .step .body { font-size: 14.5px; }
+
+    /* ============================================================
+       WORK
+       ============================================================ */
+    .cases { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .case {
+      display: flex; flex-direction: column;
+      padding: 24px 20px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--bg);
+      transition: transform .55s var(--ease), border-color .4s var(--ease), box-shadow .55s var(--ease);
+    }
+    .case:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+    .case--feature { background: var(--surface); }
+
+    .case__top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .case__tag {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-sf);
+      padding: 4px 9px; border-radius: 5px;
+    }
+    .case__live {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--muted); display: flex; align-items: center; gap: 6px;
+    }
+    .case h3 { font-size: 20px; letter-spacing: -0.02em; }
+    .case__ctx { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 10px 0 16px; }
+
+    .case__list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 9px; }
+    .case__list li { display: flex; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .case__list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 7px; }
+
+    .case__stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .chip {
+      font-family: var(--font-mono); font-size: 11px;
+      padding: 4px 9px; border-radius: 6px;
+      background: var(--surface-2); color: var(--muted);
+    }
+    .case--feature .chip { background: var(--bg); }
+    .case__link { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--text); display: inline-flex; align-items: center; gap: 7px; }
+    .case__link span { transition: transform .45s var(--ease); }
+    .case:hover .case__link span { transform: translateX(5px); }
+
+    /* ============================================================
+       CAPABILITIES
+       ============================================================ */
+    .caps { display: grid; grid-template-columns: 1fr; gap: 26px; }
+    .cap h3 { font-size: 15px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .cap ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .cap li { font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+    /* ============================================================
+       DIFFERENTIATOR
+       ============================================================ */
+    .diff { padding: 74px 0; border-top: 1px solid var(--border); }
+    .diff__q {
+      font-family: var(--font-head); font-weight: 500;
+      font-size: clamp(22px, 5.4vw, 38px); line-height: 1.24; letter-spacing: -0.025em;
+      margin: 0; max-width: 900px;
+    }
+    .diff__q .accent { color: var(--accent); }
+    .diff .body { margin-top: 24px; max-width: 640px; font-size: 16px; }
+
+    /* ============================================================
+       CONTACT
+       ============================================================ */
+    .contact__links { display: flex; flex-direction: column; margin-top: 8px; }
+    .contact__row {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+      transition: padding-left .5s var(--ease);
+    }
+    .contact__row:hover { padding-left: 10px; }
+    .contact__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .contact__value { font-family: var(--font-head); font-size: 17px; font-weight: 500; letter-spacing: -0.015em; word-break: break-word; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      display: flex; flex-direction: column; gap: 8px;
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    }
+
+    /* ============================================================
+       TABLET  ≥ 720px
+       ============================================================ */
+    @media (min-width: 720px) {
+      .page { --pad: 32px; }
+      .section { padding: 88px 0; }
+      .hero { padding: 84px 0 92px; }
+      .hero__cta { flex-direction: row; gap: 13px; }
+      .hero__cta .btn { width: auto; }
+      .hero .lead { font-size: 18px; }
+      .facts { grid-template-columns: repeat(4, 1fr); }
+      .fact { padding: 26px 22px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .cases { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .case { padding: 28px 26px; }
+      .caps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .contact__row { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 20px; }
+      .contact__value { font-size: 20px; }
+      .footer { flex-direction: row; justify-content: space-between; }
+      .symptom { gap: 24px; padding: 26px 0; }
+      .symptom__t { font-size: 20px; }
+    }
+
+    /* ============================================================
+       DESKTOP  ≥ 1024px
+       ============================================================ */
+    @media (min-width: 1024px) {
+      .page { --pad: 48px; }
+      .nav__inner { height: 68px; }
+      .section { padding: 112px 0; }
+      .hero { padding: 118px 0 118px; }
+      .hero .lead { font-size: 19px; }
+      .section__head { margin-bottom: 52px; }
+      .steps { grid-template-columns: repeat(4, 1fr); }
+      .step { padding: 32px 26px; }
+      .cases { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .case { padding: 34px 32px; }
+      .case--feature { grid-column: span 2; }
+      .caps { grid-template-columns: repeat(4, 1fr); }
+      .contact__value { font-size: 23px; }
+      .diff { padding: 120px 0; }
+
+      /* nav becomes horizontal */
+      .burger { display: none; }
+      .nav__links {
+        display: flex !important;
+        position: static; flex-direction: row; align-items: center; gap: 30px;
+        background: transparent; border: none; padding: 0;
+        animation: none;
+      }
+      .nav__links a { font-size: 14px; padding: 0; border-bottom: none; }
+      .nav__actions { gap: 30px; }
+    }
   </style>
 </helmet>
 
-<div style="{{ pageStyle }}">
+<div class="{{ pageClass }}">
 
-  <nav style="{{ navStyle }}">
-    <a href="#top" style="{{ wordmarkStyle }}">Kevin Bermúdez</a>
-    <div style="display:flex;align-items:center;gap:28px">
-      <a href="#manifiesto" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Manifiesto</a>
-      <a href="#filosofia" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Filosofía</a>
-      <a href="#sobre-mi" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Sobre mí</a>
-      <a href="#proyectos" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Proyectos</a>
-      <a href="#biblioteca" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Biblioteca</a>
-      <a href="#contacto" style="{{ navLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Contacto</a>
-      <button onClick="{{ toggleTheme }}" style="{{ themeToggleStyle }}" aria-label="Cambiar tema">
-        <span style="{{ themeKnobStyle }}"></span>
-      </button>
+  <!-- ===================== NAV ===================== -->
+  <nav class="{{ navClass }}">
+    <div class="nav__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark">KB</span>
+        <span>Kevin Bermúdez</span>
+      </a>
+      <div class="nav__actions">
+        <div class="{{ menuClass }}" id="navLinks">
+          <a href="#problema">El problema</a>
+          <a href="#metodo">Método</a>
+          <a href="#trabajo">Trabajo</a>
+          <a href="#capacidades">Capacidades</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <button class="toggle" onClick="{{ toggleTheme }}" aria-label="Cambiar tema">
+          <span class="toggle__knob"></span>
+        </button>
+        <button class="{{ burgerClass }}" onClick="{{ toggleMenu }}" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+    <div class="progress" id="progressBar"></div>
   </nav>
 
-  <header id="top" style="{{ heroStyle }}">
-    <p style="{{ eyebrowStyle }}">SENIOR SOLUTIONS ENGINEER — FULL STACK | B2B TECH</p>
-    <h1 style="{{ heroTitleStyle }}">Soluciones que escalan, equipos que sobreviven.</h1>
-    <p style="{{ heroSubStyle }}">Transformo problemas complejos de negocio en arquitecturas robustas que funcionan. Mi especialidad: ligar ingeniería con estrategia empresarial, entender lo que los clientes necesitan antes de que lo pidan, y construir sistemas que generan valor real desde el primer día.</p>
-    <div style="display:flex;gap:16px;margin-top:40px;flex-wrap:wrap">
-      <a href="#manifiesto" style="{{ primaryBtnStyle }}" style-hover="{{ primaryBtnHoverStyle }}">Leer el manifiesto</a>
-      <a href="#proyectos" style="{{ secondaryBtnStyle }}" style-hover="{{ secondaryBtnHoverStyle }}">Ver proyectos</a>
+  <!-- ===================== HERO ===================== -->
+  <header id="top" class="hero">
+    <div class="wrap">
+      <div class="reveal stagger" id="heroReveal">
+        <div class="reveal">
+          <span class="pill"><span class="dot"></span> Disponible · Senior Solutions Engineering</span>
+        </div>
+        <h1 class="reveal">Construyo el sistema.<br>Y también el <span class="accent">caso de negocio</span>.</h1>
+        <p class="lead reveal">Senior Solutions Engineer y desarrollador full-stack. Diseño plataformas B2B SaaS que escalan — y sostengo la conversación técnica que convierte una demo en un contrato firmado.</p>
+        <div class="hero__cta reveal">
+          <a href="#trabajo" class="btn btn--primary">Ver mi trabajo <span class="btn__arrow">→</span></a>
+          <a href="#contacto" class="btn btn--ghost">Hablemos</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section id="manifiesto" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">MANIFIESTO</p>
-    <div style="{{ manifestoListStyle }}">
-      <sc-for list="{{ manifesto }}" as="line" hint-placeholder-count="4">
-        <div style="{{ manifestoRowStyle }}">
-          <span style="{{ manifestoNumStyle }}">{{ line.n }}</span>
-          <p style="{{ manifestoTextStyle }}">{{ line.text }}</p>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="filosofia" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">FILOSOFÍA DE SOLUCIONES</p>
-    <h2 style="{{ h2Style }}">Arquitectura que resuelve, no que impresiona.</h2>
-    <div style="{{ principlesGridStyle }}">
-      <sc-for list="{{ principles }}" as="p" hint-placeholder-count="6">
-        <div style="{{ principleCardStyle }}">
-          <h3 style="{{ principleTitleStyle }}">{{ p.title }}</h3>
-          <p style="{{ principleBodyStyle }}">{{ p.body }}</p>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="arquitectura" style="{{ sectionStyleNarrow }}">
-    <p style="{{ kickerStyle }}">ARQUITECTURA</p>
-    <p style="{{ archLeadStyle }}">La arquitectura no es un diagrama. Es el conjunto de decisiones que determinan qué es fácil de cambiar y qué no.</p>
-    <div style="{{ archListStyle }}">
-      <sc-for list="{{ archPrinciples }}" as="a" hint-placeholder-count="3">
-        <div style="{{ archItemStyle }}">
-          <span style="{{ archDotStyle }}"></span>
-          <span style="{{ archTextStyle }}">{{ a }}</span>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="sobre-mi" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">SOBRE MÍ</p>
-    <div style="{{ aboutTextColStyle }}">
-        <p style="{{ bodyTextStyle }}">Soy Senior Solutions Engineer especializado en arquitecturas SaaS multitenant que escalan. Actualmente soy parte del equipo de desarrollo en Yebaam (yebaam.com), una plataforma B2B SaaS en producción. Mis proyectos personales (YebaamEscuelas, yebammComidas) demuestran cómo diseño plataformas que resuelven problemas reales de negocio: marketplaces con admin dashboards que permiten a empresas administrar activamente su presencia y ver analytics en tiempo real.</p>
-        <p style="{{ bodyTextStyle }}">Mi stack: Node.js/Express/TypeScript en backend, React/Vite en frontend, PostgreSQL con Prisma ORM, validación con Zod. Cada decisión arquitectónica tiene un "por qué" claro—trade-offs explícitos, no buzzwords.</p>
-        <h3 style="{{ aboutSubheadStyle }}">Cómo pienso los problemas</h3>
-        <p style="{{ bodyTextStyle }}">No empiezo con tecnología. Empiezo preguntando: ¿Cuál es el problema de negocio? ¿Quién es el usuario? ¿Cómo medimos éxito? Recién ahí, elijo las herramientas que mejor resuelven ese problema específico.</p>
-        <p style="{{ bodyTextStyle }}">Construyo sistemas que funcionan el día 1, escalan sin refactor, y que los equipos entienden y pueden mantener. Eso es lo que valoran los clientes B2B.</p>
-        <h3 style="{{ aboutSubheadStyle }}">Especialidades técnicas</h3>
-        <p style="{{ bodyTextStyle }}">Arquitectura de plataformas multitenant, diseño de APIs, optimización de bases de datos, y cómo hacer que las herramientas complejas sean simples de usar:</p>
-        <div style="{{ pillsWrapStyle }}">
-          <sc-for list="{{ skills }}" as="s" hint-placeholder-count="14">
-            <span style="{{ pillStyle }}">{{ s }}</span>
-          </sc-for>
-        </div>
-        <p style="{{ bodyTextStyle }}">Mi verdadero diferencial no es una tecnología específica, sino la capacidad de comprender por qué existe una tecnología, qué problema resuelve y cómo tomar decisiones arquitectónicas que sigan siendo válidas cuando las herramientas cambien.</p>
-    </div>
-  </section>
-
-  <section id="trayectoria" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">CASOS DE NEGOCIO</p>
-    <h2 style="{{ h2Style }}">Soluciones que generan ROI medible.</h2>
-    <div style="{{ depthGridStyle }}">
-      <sc-for list="{{ depthAreas }}" as="d" hint-placeholder-count="4">
-        <div style="{{ depthCardStyle }}">
-          <span style="{{ depthTagStyle }}">{{ d.tag }}</span>
-          <h3 style="{{ depthTitleStyle }}">{{ d.title }}</h3>
-          <p style="{{ depthBodyStyle }}">{{ d.body }}</p>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="proyectos" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">CASOS DE ÉXITO</p>
-    <h2 style="{{ h2Style }}">Cómo transformé problemas en soluciones que generan ingresos.</h2>
-    <div style="{{ projectsGridStyle }}">
-      <sc-for list="{{ projects }}" as="proj" hint-placeholder-count="3">
-        <a href="{{ proj.href }}" style="{{ projectCardStyle }}" style-hover="{{ projectCardHoverStyle }}">
-          <span style="{{ projectTagStyle }}">{{ proj.tag }}</span>
-          <h3 style="{{ projectTitleStyle }}">{{ proj.title }}</h3>
-          <p style="{{ projectBodyStyle }}">{{ proj.body }}</p>
-          <span style="{{ projectLinkStyle }}">Ver caso completo →</span>
-        </a>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="biblioteca" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">RESOURCES & THINKING</p>
-    <h2 style="{{ h2Style }}">Lo que he aprendido escalando SaaS B2B.</h2>
-    <div style="{{ libraryGridStyle }}">
-      <sc-for list="{{ libraryCols }}" as="col" hint-placeholder-count="3">
-        <div style="{{ libraryColStyle }}">
-          <h3 style="{{ libraryColTitleStyle }}">{{ col.title }}</h3>
-          <p style="{{ libraryColBodyStyle }}">{{ col.body }}</p>
-          <span style="{{ soonTagStyle }}">Próximamente</span>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="comunidad" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">COMUNIDAD & CONTRIBUCIÓN</p>
-    <div style="{{ communityGridStyle }}">
-      <div style="{{ communityColStyle }}">
-        <h3 style="{{ libraryColTitleStyle }}">Open Source</h3>
-        <p style="{{ libraryColBodyStyle }}">Herramientas y librerías que usamos en producción. Código que funciona, documentado para que otros lo usen.</p>
-        <a href="https://github.com/Guer1298" style="{{ communityLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Ver repositorios →</a>
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <sc-for list="{{ stack }}" as="s" hint-placeholder-count="12">
+          <span class="marquee__item">{{ s }}</span>
+        </sc-for>
       </div>
-      <div style="{{ communityColStyle }}">
-        <h3 style="{{ libraryColTitleStyle }}">Mentoría técnica</h3>
-        <p style="{{ libraryColBodyStyle }}">Ayudo a otros Solutions Engineers y arquitectos a pensar en grande sin perder los detalles.</p>
-        <a href="https://linkedin.com/in/guer98" style="{{ communityLinkStyle }}" style-hover="{{ navLinkHoverStyle }}">Conecta conmigo →</a>
+      <div class="marquee__group">
+        <sc-for list="{{ stack }}" as="s" hint-placeholder-count="12">
+          <span class="marquee__item">{{ s }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FACTS ===================== -->
+  <section class="section" style="border-top:none">
+    <div class="wrap">
+      <div class="facts reveal stagger">
+        <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
+          <div class="fact reveal">
+            <div class="fact__n">{{ f.n }}</div>
+            <div class="fact__l">{{ f.l }}</div>
+          </div>
+        </sc-for>
       </div>
     </div>
   </section>
 
-  <section id="newsletter" style="{{ newsletterSectionStyle }}">
-    <h2 style="{{ newsletterTitleStyle }}">Reflexiones sobre arquitecturas SaaS que escalan, decisiones técnicas que importan, y cómo construir productos que se venden solos.</h2>
-    <form style="{{ newsletterFormStyle }}" onSubmit="{{ handleSubscribe }}">
-      <input type="email" required="{{ true }}" placeholder="tu@email.com" style="{{ newsletterInputStyle }}" />
-      <button type="submit" style="{{ primaryBtnStyle }}" style-hover="{{ primaryBtnHoverStyle }}">Suscribirme</button>
-    </form>
-  </section>
-
-  <section id="contacto" style="{{ sectionStyle }}">
-    <p style="{{ kickerStyle }}">HABLEMOS</p>
-    <h2 style="{{ h2Style }}">¿Construyendo una plataforma SaaS? Necesitas un Solutions Engineer.</h2>
-    <div style="{{ contactListStyle }}">
-      <a href="mailto:kevinbermudez@unicauca.edu.co" style="{{ contactRowStyle }}" style-hover="{{ contactRowHoverStyle }}">
-        <span style="{{ contactLabelStyle }}">Email</span>
-        <span style="{{ contactValueStyle }}">kevinbermudez@unicauca.edu.co</span>
-      </a>
-      <a href="https://linkedin.com/in/guer98" style="{{ contactRowStyle }}" style-hover="{{ contactRowHoverStyle }}">
-        <span style="{{ contactLabelStyle }}">LinkedIn</span>
-        <span style="{{ contactValueStyle }}">linkedin.com/in/guer98</span>
-      </a>
-      <a href="https://github.com/Guer1298" style="{{ contactRowStyle }}" style-hover="{{ contactRowHoverStyle }}">
-        <span style="{{ contactLabelStyle }}">GitHub</span>
-        <span style="{{ contactValueStyle }}">github.com/Guer1298</span>
-      </a>
+  <!-- ===================== PROBLEMA ===================== -->
+  <section id="problema" class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="kicker">El problema</p>
+        <h2>El software B2B rara vez falla por el código.</h2>
+      </div>
+      <div class="symptoms reveal stagger">
+        <sc-for list="{{ symptoms }}" as="s" hint-placeholder-count="3">
+          <div class="symptom reveal">
+            <span class="symptom__n">{{ s.n }}</span>
+            <div>
+              <p class="symptom__t">{{ s.title }}</p>
+              <p class="body">{{ s.body }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p class="punch reveal">Falla mucho antes: cuando nadie tradujo el problema real del cliente en una <em>decisión de arquitectura</em>. Ese es exactamente mi trabajo.</p>
     </div>
   </section>
 
-  <footer style="{{ footerStyle }}">
-    <span>Kevin Bermúdez — Senior Solutions Engineer, Full Stack, Plataformas B2B SaaS.</span>
-    <span>© {{ year }} — Built with code, deployed to production.</span>
+  <!-- ===================== MÉTODO ===================== -->
+  <section id="metodo" class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="kicker">Cómo trabajo</p>
+        <h2>Cuatro fases. Ninguna empieza por elegir el framework.</h2>
+        <p class="lead">Un proceso repetible que va desde la primera llamada con el cliente hasta que su equipo opera el sistema sin mí.</p>
+      </div>
+      <div class="steps reveal stagger">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <div class="step reveal">
+            <span class="step__n">{{ st.n }}</span>
+            <h3>{{ st.title }}</h3>
+            <p class="body">{{ st.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRABAJO ===================== -->
+  <section id="trabajo" class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="kicker">Trabajo seleccionado</p>
+        <h2>Plataformas reales, con decisiones que puedo defender.</h2>
+        <p class="lead">Cada proyecto responde a la misma pregunta: ¿qué problema de negocio resuelve y por qué esta arquitectura y no otra.</p>
+      </div>
+      <div class="cases reveal stagger">
+        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="4">
+          <a href="{{ c.href }}" target="_blank" rel="noopener" class="{{ c.cls }}">
+            <div class="case__top">
+              <span class="case__tag">{{ c.tag }}</span>
+              <sc-if value="{{ c.live }}">
+                <span class="case__live"><span class="dot"></span> En producción</span>
+              </sc-if>
+            </div>
+            <h3>{{ c.title }}</h3>
+            <p class="case__ctx">{{ c.context }}</p>
+            <ul class="case__list">
+              <sc-for list="{{ c.points }}" as="p" hint-placeholder-count="3">
+                <li>{{ p }}</li>
+              </sc-for>
+            </ul>
+            <div class="case__stack">
+              <sc-for list="{{ c.stack }}" as="t" hint-placeholder-count="5">
+                <span class="chip">{{ t }}</span>
+              </sc-for>
+            </div>
+            <span class="case__link">{{ c.cta }} <span>→</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAPACIDADES ===================== -->
+  <section id="capacidades" class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="kicker">Capacidades</p>
+        <h2>Full-stack de verdad, no de CV.</h2>
+      </div>
+      <div class="caps reveal stagger">
+        <sc-for list="{{ caps }}" as="cap" hint-placeholder-count="4">
+          <div class="cap reveal">
+            <h3>{{ cap.title }}</h3>
+            <ul>
+              <sc-for list="{{ cap.items }}" as="i" hint-placeholder-count="5">
+                <li>{{ i }}</li>
+              </sc-for>
+            </ul>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DIFERENCIAL ===================== -->
+  <section class="diff">
+    <div class="wrap">
+      <p class="diff__q reveal">No soy un ingeniero que aprendió a hablar con clientes.<br>Ni un comercial que aprendió a leer código.<br><span class="accent">Soy el punto donde las dos conversaciones se encuentran.</span></p>
+      <p class="body reveal">La mayoría de los equipos técnicos pierden deals por no traducir. La mayoría de los equipos comerciales prometen lo que la arquitectura no aguanta. Yo trabajo justo en esa fractura: entiendo el pipeline comercial y escribo el código que lo sostiene.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section id="contacto" class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="kicker">Contacto</p>
+        <h2>¿Tienes un problema técnico que además es un problema de negocio?</h2>
+        <p class="lead">Respondo a todos los mensajes. Si buscas un Solutions Engineer que pueda estar en la llamada con el cliente por la mañana y en el pull request por la tarde, hablemos.</p>
+      </div>
+      <div class="contact__links reveal stagger">
+        <sc-for list="{{ contacts }}" as="ct" hint-placeholder-count="3">
+          <a href="{{ ct.href }}" class="contact__row reveal">
+            <span class="contact__label">{{ ct.label }}</span>
+            <span class="contact__value">{{ ct.value }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:8px">
+      <span>Kevin Bermúdez — Senior Solutions Engineer</span>
+      <span>© {{ year }} · Diseñado y construido desde cero</span>
+    </div>
   </footer>
 
 </div>
@@ -197,176 +661,231 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { theme: 'light' };
+  state = { theme: 'light', menuOpen: false, scrolled: false };
 
   toggleTheme = () => {
     this.setState(s => ({ theme: s.theme === 'light' ? 'dark' : 'light' }));
   };
 
-  handleSubscribe = (e) => {
-    e.preventDefault();
+  toggleMenu = () => {
+    this.setState(s => ({ menuOpen: !s.menuOpen }));
+  };
+
+  componentDidMount() {
+    // --- Scroll reveal (Apple-style: reveal once, never re-hide) ---
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          this.observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    this.scan();
+
+    // --- Hero entrance on load ---
+    requestAnimationFrame(() => {
+      const hero = document.getElementById('heroReveal');
+      if (hero) {
+        hero.classList.add('in');
+        hero.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      }
+    });
+
+    // --- Scroll progress + nav border ---
+    this.onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = pct + '%';
+
+      const scrolled = doc.scrollTop > 8;
+      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+
+    // --- Close menu when a link is tapped ---
+    this.onNavClick = (e) => {
+      if (e.target.closest('#navLinks a')) this.setState({ menuOpen: false });
+    };
+    document.addEventListener('click', this.onNavClick);
+  }
+
+  componentDidUpdate() {
+    this.scan();
+  }
+
+  componentWillUnmount() {
+    if (this.observer) this.observer.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    document.removeEventListener('click', this.onNavClick);
+  }
+
+  scan = () => {
+    if (!this.observer) return;
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => this.observer.observe(el));
   };
 
   renderVals() {
     const dark = this.state.theme === 'dark';
-    const hue = 250;
-    const theme = dark ? {
-      bg: `oklch(0.16 0.012 ${hue})`,
-      bg2: `oklch(0.205 0.014 ${hue})`,
-      bg3: `oklch(0.24 0.015 ${hue})`,
-      text: `oklch(0.96 0.004 ${hue})`,
-      textMuted: `oklch(0.68 0.012 ${hue})`,
-      border: `oklch(0.32 0.014 ${hue})`,
-      accent: `oklch(0.74 0.13 ${hue})`,
-      accentText: `oklch(0.14 0.01 ${hue})`,
-      navBg: `oklch(0.16 0.012 ${hue} / 0.72)`
-    } : {
-      bg: `oklch(0.99 0.003 ${hue})`,
-      bg2: `oklch(0.965 0.004 ${hue})`,
-      bg3: `oklch(0.93 0.006 ${hue})`,
-      text: `oklch(0.19 0.012 ${hue})`,
-      textMuted: `oklch(0.46 0.012 ${hue})`,
-      border: `oklch(0.87 0.007 ${hue})`,
-      accent: `oklch(0.5 0.16 ${hue})`,
-      accentText: `oklch(0.99 0.003 ${hue})`,
-      navBg: `oklch(0.99 0.003 ${hue} / 0.72)`
-    };
 
-    const fontHead = "'Space Grotesk', -apple-system, sans-serif";
-    const fontBody = "'Inter', -apple-system, sans-serif";
-    const fontMono = "'JetBrains Mono', monospace";
-
-    const manifesto = [
-      { n: '01', text: 'Las soluciones empiezan por entender el negocio, no por elegir la tecnología.' },
-      { n: '02', text: 'La arquitectura correcta es la que escala con tus usuarios, no con tu presupuesto.' },
-      { n: '03', text: 'El código que funciona hoy debe soportar el crecimiento de mañana sin reescribirse.' },
-      { n: '04', text: 'Tu solución es tan buena como la experiencia de quien la implementa.' }
+    const stack = [
+      'TypeScript', 'Node.js', 'Express', 'React', 'Vite', 'PostgreSQL',
+      'Prisma ORM', 'Zod', 'JWT / bcrypt', 'Tailwind CSS', 'REST APIs',
+      'Cloudinary', 'Vercel', 'Laravel', 'Vue.js'
     ];
 
-    const principles = [
-      { title: 'Entender antes de construir', body: 'Cada solución comienza con conversaciones profundas sobre tus objetivos de negocio, no con assumptions técnicas.' },
-      { title: 'Escalabilidad real', body: 'No es "teórica". Tu sistema crece porque fue diseñado para crecer, no porque uses buzzwords.' },
-      { title: 'Decisiones documentadas', body: 'Cada trade-off es explícito. Tu equipo entiende por qué se eligió X en lugar de Y.' },
-      { title: 'Tecnología invisible', body: 'La mejor arquitectura es la que tu equipo no tiene que pensar. Debería solo funcionar.' },
-      { title: 'Adopción primero', body: 'Una solución perfecta sin adopción es un fracaso. Facilito que tus equipos la usen desde el primer día.' },
-      { title: 'Crecimiento sin refactor', body: 'Los fundamentos bien puestos hoy ahorran reescrituras mañana.' }
+    const facts = [
+      { n: '4', l: 'Plataformas full-stack diseñadas end-to-end' },
+      { n: '3', l: 'Verticales: EdTech, FoodTech y Retail' },
+      { n: '1', l: 'Producto en producción con equipo (Yebaam)' },
+      { n: '100%', l: 'TypeScript de la base de datos al navegador' }
     ];
 
-    const archPrinciples = [
-      'Acoplamiento visible: toda dependencia entre módulos se nombra, no se asume.',
-      'Límites claros entre dominios: cada parte del sistema sabe qué le corresponde y qué no.',
-      'Escalabilidad como propiedad del diseño, no como parche posterior.'
+    const symptoms = [
+      {
+        n: '01',
+        title: 'La demo impresiona. La implementación se atasca.',
+        body: 'Se vendió una capacidad que la arquitectura no soporta. El equipo técnico hereda una promesa que nadie validó.'
+      },
+      {
+        n: '02',
+        title: 'Aguanta 100 usuarios y se rompe con 1.000.',
+        body: 'La escalabilidad se trató como un parche posterior en lugar de como una propiedad del diseño desde el día uno.'
+      },
+      {
+        n: '03',
+        title: 'El equipo entiende el código, pero no por qué existe.',
+        body: 'Sin trade-offs documentados, cada cambio es una apuesta. La deuda técnica empieza en la falta de contexto, no en el código.'
+      }
     ];
 
-    const skills = ['Arquitectura SaaS Multitenant','Full Stack Development','TypeScript/Node.js','React + Vite','PostgreSQL/Prisma ORM','API Design RESTful','Validación con Zod','JWT & bcrypt','Database Optimization','Solutions Architecture','B2B Product Strategy','Technical Sales Enablement','Marketplace Platforms','CRM Integration','Vercel Deployment'];
-
-    const depthAreas = [
-      { tag: 'MULTITENANT SaaS', title: 'Arquitectura Escalable', body: 'Sistemas donde cada cliente (escuela, restaurante) es un tenant aislado. PostgreSQL + Prisma optimizados para queries eficientes en millones de registros.' },
-      { tag: 'ADMIN DASHBOARDS', title: 'Plataformas de Control', body: 'Interfaces administrativas que permiten a no-tech business owners gestionar activamente su negocio: menús, eventos, promociones, analytics en tiempo real.' },
-      { tag: 'MARKETPLACE LOGIC', title: 'Búsqueda y Discovery', body: 'Motores de búsqueda, filtros sofisticados, y ranking algorithms que conectan usuarios con lo que necesitan. Monetización clara para ambos lados.' },
-      { tag: 'FULL-STACK THINKING', title: 'De Frontend a Infraestructura', body: 'Decisiones coherentes: React performante, APIs simples, databases optimizadas, deployment automated. Todo pensado en conjunto.' }
+    const steps = [
+      {
+        n: '01',
+        title: 'Descubrir',
+        body: 'Antes del stack: quién es el usuario, qué proceso de negocio se rompe hoy y cómo se va a medir el éxito. Sin esto, todo lo demás es adivinar.'
+      },
+      {
+        n: '02',
+        title: 'Arquitectar',
+        body: 'Diseño el sistema con trade-offs explícitos y por escrito. Qué gana, qué cuesta y qué queda fácil de cambiar dentro de tres años.'
+      },
+      {
+        n: '03',
+        title: 'Construir',
+        body: 'Full-stack, de la base de datos al navegador. Multitenancy, APIs, paneles de administración y despliegue. Código que va a producción, no a una demo.'
+      },
+      {
+        n: '04',
+        title: 'Habilitar',
+        body: 'Documentación real, demos reproducibles y handoff al equipo. Una solución que nadie sabe operar es una solución que no existe.'
+      }
     ];
 
-    const projects = [
-      { tag: 'PRODUCTION SAAS', title: 'Yebaam — Plataforma B2B en Vivo', body: 'Parte del equipo de desarrollo en una plataforma B2B SaaS en producción. Contribución en arquitectura, optimización de performance, e integración de features complejas con múltiples stakeholders.', href: 'https://www.yebaam.com/login' },
-      { tag: 'SAAS MARKETPLACE', title: 'YebaamEscuelas — Plataforma de Educación Artística', body: 'Marketplace B2B SaaS multitenant que conecta 100+ escuelas de artes con familias. Dashboard con analytics integrado y CRM de leads. Stack: Node.js/React/PostgreSQL/Prisma.', href: 'https://github.com/Guer1298/YebaamEscuelas' },
-      { tag: 'MARKETPLACE PLATFORM', title: 'yebammComidas — Discovery de Restaurantes', body: 'Plataforma gastronómica con admin B2B. Restaurantes gestionan menús, promociones y ven analytics en tiempo real. Validación del patrón SaaS en vertiente diferente.', href: 'https://github.com/Guer1298/yebammComidas' },
-      { tag: 'ECOMMERCE MODERN', title: 'ResilientShop — E-Commerce con Tech Moderna', body: 'Arquitectura frontend optimizada con React/Vite/Tailwind. Demuestra dominio en performance y UX. Stack moderno listo para escalar.', href: 'https://github.com/Guer1298/ResilientShop' }
+    const caseBase = 'case';
+    const cases = [
+      {
+        tag: 'Producto en vivo',
+        live: true,
+        cls: caseBase + ' case--feature',
+        title: 'Yebaam — Plataforma B2B SaaS',
+        context: 'Formo parte del equipo de desarrollo de una plataforma B2B en producción, con clientes reales usándola a diario y un roadmap que no se detiene.',
+        points: [
+          'Desarrollo de funcionalidades end-to-end dentro de un producto vivo, con usuarios activos y cero margen para romper flujos existentes.',
+          'Trabajo en equipo con control de versiones, revisión de código y coordinación entre producto, diseño y negocio.',
+          'Criterio de priorización: qué se construye ahora, qué espera y qué no se construye nunca.'
+        ],
+        stack: ['Producción', 'Trabajo en equipo', 'B2B SaaS', 'Full-stack'],
+        cta: 'Ver la plataforma',
+        href: 'https://www.yebaam.com/login'
+      },
+      {
+        tag: 'Marketplace multitenant',
+        live: false,
+        cls: caseBase,
+        title: 'YebaamEscuelas',
+        context: 'Las escuelas de artes no tienen presupuesto de marketing ni equipo técnico, pero necesitan ser encontradas por familias. El reto: una plataforma donde cada escuela administre su propia presencia sin ayuda.',
+        points: [
+          'Arquitectura multitenant con tres niveles de rol: estudiante, administrador de escuela y administrador de plataforma.',
+          'CRM de leads integrado para gestionar solicitudes de inscripción y clases de prueba.',
+          'Panel administrativo con métricas para que cada escuela vea el resultado de sus campañas.'
+        ],
+        stack: ['Node.js', 'Express', 'React', 'PostgreSQL', 'Prisma', 'Zod', 'JWT'],
+        cta: 'Ver el repositorio',
+        href: 'https://github.com/Guer1298/YebaamEscuelas'
+      },
+      {
+        tag: 'Marketplace + panel B2B',
+        live: false,
+        cls: caseBase,
+        title: 'yebammComidas',
+        context: 'Validación del mismo patrón de arquitectura en otra vertical: descubrimiento de restaurantes con un panel donde los propios negocios gestionan su operación.',
+        points: [
+          'Buscador con filtros sobre negocios y platos, reseñas y promociones activas.',
+          'Panel de administración pensado para dueños de negocio sin perfil técnico: menús, medios y promociones.',
+          'Eventos analíticos integrados para medir qué promociones generan interacción real.'
+        ],
+        stack: ['Node.js', 'Express', 'React', 'PostgreSQL', 'Prisma', 'Cloudinary'],
+        cta: 'Ver el repositorio',
+        href: 'https://github.com/Guer1298/yebammComidas'
+      },
+      {
+        tag: 'Frontend & performance',
+        live: false,
+        cls: caseBase,
+        title: 'ResilientShop',
+        context: 'E-commerce enfocado en la parte que más afecta la conversión y que más se descuida: velocidad de carga y claridad de la interfaz.',
+        points: [
+          'Arquitectura de frontend moderna con React y Vite, optimizada para tiempos de build y carga.',
+          'Sistema de estilos consistente con Tailwind CSS y tipado estricto en TypeScript.',
+          'Demo desplegada y accesible públicamente.'
+        ],
+        stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+        cta: 'Ver el repositorio',
+        href: 'https://github.com/Guer1298/ResilientShop'
+      }
     ];
 
-    const libraryCols = [
-      { title: 'SaaS Architecture', body: 'Deep dives sobre diseño escalable, seguridad multintenante, y cómo hacer crecer plataformas sin deuda técnica.' },
-      { title: 'Sales Engineering', body: 'Cómo la arquitectura correcta acelera deals, reduce time-to-value, y mejora customer success.' },
-      { title: 'Full-Stack Thinking', body: 'Decisiones que conectan frontend, backend, infraestructura y negocio en una visión coherente.' }
+    const caps = [
+      {
+        title: 'Arquitectura & Backend',
+        items: ['Diseño de sistemas multitenant', 'APIs REST y contratos de datos', 'Node.js · Express · TypeScript', 'Autenticación y roles (JWT, bcrypt)', 'Validación en runtime con Zod']
+      },
+      {
+        title: 'Datos & Plataforma',
+        items: ['PostgreSQL y modelado relacional', 'Prisma ORM y migraciones', 'Optimización de consultas', 'Gestión de medios (Cloudinary)', 'Despliegue continuo en Vercel']
+      },
+      {
+        title: 'Frontend & Producto',
+        items: ['React · Vite · TypeScript', 'Interfaces mobile-first', 'Paneles de administración usables', 'Diseño de sistemas de componentes', 'Rendimiento y accesibilidad']
+      },
+      {
+        title: 'Solutions & Negocio',
+        items: ['Descubrimiento técnico con cliente', 'Demos y pruebas de concepto', 'Documentación de trade-offs', 'Enablement de equipos técnicos', 'Traducción negocio ↔ ingeniería']
+      }
+    ];
+
+    const contacts = [
+      { label: 'Email', value: 'kevinbermudez@unicauca.edu.co', href: 'mailto:kevinbermudez@unicauca.edu.co' },
+      { label: 'LinkedIn', value: 'linkedin.com/in/guer98', href: 'https://linkedin.com/in/guer98' },
+      { label: 'GitHub', value: 'github.com/Guer1298', href: 'https://github.com/Guer1298' }
     ];
 
     return {
-      theme,
       year: new Date().getFullYear(),
-      manifesto, principles, archPrinciples, skills, depthAreas, projects, libraryCols,
+      stack, facts, symptoms, steps, cases, caps, contacts,
+
       toggleTheme: this.toggleTheme,
-      handleSubscribe: this.handleSubscribe,
+      toggleMenu: this.toggleMenu,
 
-      pageStyle: { background: theme.bg, color: theme.text, fontFamily: fontBody, transition: 'background 0.3s,color 0.3s', minHeight: '100vh' },
-      navStyle: { position: 'sticky', top: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 'clamp(12px,3vw,18px) clamp(16px,5vw,56px)', background: theme.navBg, backdropFilter: 'blur(14px)', borderBottom: `1px solid ${theme.border}` },
-      wordmarkStyle: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(14px,4vw,17px)', color: theme.text },
-      navLinkStyle: { fontSize: 'clamp(11px,2.5vw,14px)', color: theme.textMuted, transition: 'color 0.2s' },
-      navLinkHoverStyle: { color: theme.text },
-      themeToggleStyle: { width: '36px', height: '20px', borderRadius: '10px', background: theme.bg3, border: `1px solid ${theme.border}`, position: 'relative', cursor: 'pointer', padding: 0 },
-      themeKnobStyle: { position: 'absolute', top: '2px', left: dark ? '18px' : '2px', width: '14px', height: '14px', borderRadius: '50%', background: theme.accent, transition: 'left 0.2s' },
-
-      heroStyle: { padding: 'clamp(60px,15vw,160px) clamp(16px,5vw,56px) clamp(60px,12vw,120px)', maxWidth: '880px' },
-      eyebrowStyle: { fontFamily: fontMono, fontSize: 'clamp(11px,2vw,13px)', letterSpacing: '0.06em', color: theme.accent, margin: '0 0 clamp(16px,4vw,28px)' },
-      heroTitleStyle: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(28px,7vw,72px)', lineHeight: 1.08, margin: 0, letterSpacing: '-0.01em' },
-      heroSubStyle: { fontSize: 'clamp(15px,4vw,19px)', lineHeight: 1.6, color: theme.textMuted, marginTop: 'clamp(16px,4vw,28px)', maxWidth: '640px' },
-      primaryBtnStyle: { display: 'inline-flex', alignItems: 'center', padding: 'clamp(10px,2vw,13px) clamp(16px,4vw,24px)', borderRadius: '8px', background: theme.text, color: theme.bg, fontSize: 'clamp(13px,3vw,15px)', fontWeight: 500, border: 'none', cursor: 'pointer', transition: 'opacity 0.2s' },
-      primaryBtnHoverStyle: { opacity: 0.82 },
-      secondaryBtnStyle: { display: 'inline-flex', alignItems: 'center', padding: 'clamp(10px,2vw,13px) clamp(16px,4vw,24px)', borderRadius: '8px', background: 'transparent', color: theme.text, fontSize: 'clamp(13px,3vw,15px)', fontWeight: 500, border: `1px solid ${theme.border}`, transition: 'border-color 0.2s' },
-      secondaryBtnHoverStyle: { borderColor: theme.text },
-
-      sectionStyle: { padding: 'clamp(48px,12vw,96px) clamp(16px,5vw,56px)', maxWidth: '1120px', margin: '0 auto', borderTop: `1px solid ${theme.border}` },
-      sectionStyleNarrow: { padding: 'clamp(48px,12vw,80px) clamp(16px,5vw,56px)', maxWidth: '880px', margin: '0 auto', borderTop: `1px solid ${theme.border}` },
-      kickerStyle: { fontFamily: fontMono, fontSize: 'clamp(10px,2vw,12px)', letterSpacing: '0.08em', color: theme.accent, margin: '0 0 clamp(12px,3vw,20px)' },
-      h2Style: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(20px,5vw,38px)', lineHeight: 1.2, margin: '0 0 clamp(24px,6vw,48px)', maxWidth: '760px' },
-
-      manifestoListStyle: { display: 'flex', flexDirection: 'column', gap: '0' },
-      manifestoRowStyle: { display: 'flex', gap: 'clamp(16px,4vw,28px)', alignItems: 'baseline', padding: 'clamp(16px,4vw,28px) 0', borderBottom: `1px solid ${theme.border}` },
-      manifestoNumStyle: { fontFamily: fontMono, fontSize: 'clamp(11px,2.5vw,14px)', color: theme.textMuted, flexShrink: 0, width: 'clamp(20px,5vw,28px)' },
-      manifestoTextStyle: { fontFamily: fontHead, fontWeight: 500, fontSize: 'clamp(18px,5vw,32px)', lineHeight: 1.3, margin: 0 },
-
-      principlesGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(clamp(280px,100%,300px),1fr))', gap: '2px', background: theme.border },
-      principleCardStyle: { background: theme.bg, padding: 'clamp(20px,5vw,32px)' },
-      principleTitleStyle: { fontFamily: fontHead, fontSize: 'clamp(15px,4vw,18px)', fontWeight: 600, margin: '0 0 clamp(8px,2vw,12px)' },
-      principleBodyStyle: { fontSize: 'clamp(13px,3vw,15px)', lineHeight: 1.6, color: theme.textMuted, margin: 0 },
-
-      archLeadStyle: { fontSize: 'clamp(18px,4vw,22px)', lineHeight: 1.5, fontFamily: fontHead, fontWeight: 500, margin: '0 0 clamp(24px,6vw,40px)' },
-      archListStyle: { display: 'flex', flexDirection: 'column', gap: 'clamp(12px,3vw,20px)' },
-      archItemStyle: { display: 'flex', gap: 'clamp(10px,2.5vw,14px)', alignItems: 'flex-start' },
-      archDotStyle: { width: '6px', height: '6px', borderRadius: '50%', background: theme.accent, marginTop: '7px', flexShrink: 0 },
-      archTextStyle: { fontSize: 'clamp(14px,3.5vw,16px)', lineHeight: 1.6, color: theme.textMuted },
-
-      aboutTextColStyle: { display: 'flex', flexDirection: 'column', gap: '4px', maxWidth: '900px' },
-      bodyTextStyle: { fontSize: 'clamp(14px,3.5vw,16px)', lineHeight: 1.7, color: theme.textMuted, margin: '0 0 clamp(12px,3vw,20px)' },
-      aboutSubheadStyle: { fontFamily: fontHead, fontSize: 'clamp(16px,4vw,19px)', fontWeight: 600, color: theme.text, margin: 'clamp(8px,2vw,12px) 0 clamp(8px,2vw,12px)' },
-      pillsWrapStyle: { display: 'flex', flexWrap: 'wrap', gap: 'clamp(6px,1.5vw,8px)', margin: '4px 0 clamp(12px,3vw,24px)' },
-      pillStyle: { fontFamily: fontMono, fontSize: 'clamp(11px,2.5vw,12.5px)', padding: 'clamp(4px,1vw,6px) clamp(8px,2vw,12px)', borderRadius: '6px', background: theme.bg2, border: `1px solid ${theme.border}`, color: theme.textMuted },
-
-      depthGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(clamp(240px,100%,280px),1fr))', gap: 'clamp(16px,4vw,24px)' },
-      depthCardStyle: { padding: 'clamp(18px,4vw,28px)', borderRadius: '10px', background: theme.bg2, border: `1px solid ${theme.border}` },
-      depthTagStyle: { fontFamily: fontMono, fontSize: 'clamp(9px,2vw,11px)', letterSpacing: '0.06em', color: theme.accent },
-      depthTitleStyle: { fontFamily: fontHead, fontSize: 'clamp(15px,4vw,17px)', fontWeight: 600, margin: 'clamp(10px,2.5vw,14px) 0 clamp(6px,1.5vw,10px)' },
-      depthBodyStyle: { fontSize: 'clamp(13px,3vw,14.5px)', lineHeight: 1.6, color: theme.textMuted, margin: 0 },
-
-      projectsGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(clamp(280px,100%,320px),1fr))', gap: 'clamp(16px,4vw,24px)' },
-      projectCardStyle: { display: 'flex', flexDirection: 'column', padding: 'clamp(20px,5vw,32px)', borderRadius: '10px', border: `1px solid ${theme.border}`, background: theme.bg, color: theme.text, transition: 'border-color 0.2s, transform 0.2s' },
-      projectCardHoverStyle: { borderColor: theme.accent, transform: 'translateY(-2px)' },
-      projectTagStyle: { fontFamily: fontMono, fontSize: 'clamp(9px,2vw,11px)', letterSpacing: '0.06em', color: theme.accent },
-      projectTitleStyle: { fontFamily: fontHead, fontSize: 'clamp(16px,4vw,20px)', fontWeight: 600, margin: 'clamp(10px,2.5vw,16px) 0 clamp(8px,2vw,12px)' },
-      projectBodyStyle: { fontSize: 'clamp(13px,3vw,14.5px)', lineHeight: 1.6, color: theme.textMuted, margin: '0 0 clamp(12px,3vw,20px)', flexGrow: 1 },
-      projectLinkStyle: { fontSize: 'clamp(12px,3vw,14px)', fontWeight: 500, color: theme.text },
-
-      libraryGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(clamp(240px,100%,280px),1fr))', gap: 'clamp(20px,5vw,32px)' },
-      libraryColStyle: { display: 'flex', flexDirection: 'column', gap: 'clamp(6px,1.5vw,10px)' },
-      libraryColTitleStyle: { fontFamily: fontHead, fontSize: 'clamp(16px,4vw,18px)', fontWeight: 600, margin: 0 },
-      libraryColBodyStyle: { fontSize: 'clamp(13px,3vw,15px)', lineHeight: 1.6, color: theme.textMuted, margin: 0 },
-      soonTagStyle: { fontFamily: fontMono, fontSize: 'clamp(9px,2vw,11px)', color: theme.textMuted, marginTop: 'clamp(2px,1vw,4px)' },
-
-      communityGridStyle: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(clamp(260px,100%,300px),1fr))', gap: 'clamp(32px,8vw,48px)' },
-      communityColStyle: { display: 'flex', flexDirection: 'column', gap: 'clamp(6px,1.5vw,10px)' },
-      communityLinkStyle: { fontSize: 'clamp(12px,3vw,14px)', fontWeight: 500, color: theme.text, marginTop: 'clamp(4px,1vw,6px)' },
-
-      newsletterSectionStyle: { padding: 'clamp(48px,12vw,96px) clamp(16px,5vw,56px)', maxWidth: '720px', margin: '0 auto', borderTop: `1px solid ${theme.border}`, textAlign: 'center' },
-      newsletterTitleStyle: { fontFamily: fontHead, fontWeight: 600, fontSize: 'clamp(20px,5vw,32px)', lineHeight: 1.3, margin: '0 0 clamp(20px,5vw,36px)' },
-      newsletterFormStyle: { display: 'flex', gap: 'clamp(8px,2vw,12px)', justifyContent: 'center', flexWrap: 'wrap' },
-      newsletterInputStyle: { flex: '1 1 clamp(240px,70vw,320px)', maxWidth: '320px', padding: 'clamp(10px,2vw,13px) clamp(12px,3vw,16px)', borderRadius: '8px', border: `1px solid ${theme.border}`, background: theme.bg2, color: theme.text, fontSize: 'clamp(13px,3vw,15px)', fontFamily: fontBody },
-
-      contactListStyle: { display: 'flex', flexDirection: 'column' },
-      contactRowStyle: { display: 'flex', flexDirection: 'column', gap: 'clamp(8px,2vw,12px)', padding: 'clamp(16px,4vw,24px) 0', borderBottom: `1px solid ${theme.border}`, color: theme.text, transition: 'padding-left 0.2s' },
-      contactRowHoverStyle: { paddingLeft: '0' },
-      contactLabelStyle: { fontFamily: fontMono, fontSize: 'clamp(11px,2.5vw,13px)', color: theme.textMuted },
-      contactValueStyle: { fontFamily: fontHead, fontSize: 'clamp(16px,4vw,20px)', fontWeight: 500, wordBreak: 'break-all' },
-
-      footerStyle: { display: 'flex', flexDirection: 'column', gap: 'clamp(8px,2vw,16px)', padding: 'clamp(20px,5vw,32px) clamp(16px,5vw,56px)', fontFamily: fontMono, fontSize: 'clamp(10px,2.5vw,12.5px)', color: theme.textMuted, borderTop: `1px solid ${theme.border}`, textAlign: 'center' }
+      pageClass:   'page' + (dark ? ' dark' : ''),
+      navClass:    'nav' + (this.state.scrolled ? ' scrolled' : ''),
+      menuClass:   'nav__links' + (this.state.menuOpen ? ' open' : ''),
+      burgerClass: 'burger' + (this.state.menuOpen ? ' open' : '')
     };
   }
 }
